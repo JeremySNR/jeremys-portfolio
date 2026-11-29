@@ -1,4 +1,5 @@
 import { pillars } from "@/resources/travel";
+import { JeremyBio } from "@/components/JeremyBio";
 import { pageMetadata, PageSchema } from "@/utils/seo";
 import { notFound } from "next/navigation";
 import { HeadingNav } from "@/components/ArticleNavigation";
@@ -74,9 +75,14 @@ export default async function Blog(props: Props) {
           <Row marginBottom="32" horizontal="center">
             <Row gap="16" vertical="center">
               <Avatar size="s" src={person.avatar} />
-              <Text variant="label-default-m" onBackground="brand-weak">
-                {person.name}
-              </Text>
+              <Column maxWidth="s" gap="4">
+                <Text variant="label-default-m" onBackground="brand-weak">
+                  {person.name}
+                </Text>
+                {post.metadata.pillar && post.metadata.format === "article" && (
+                  <Text as="p" variant="body-default-s"><JeremyBio /></Text>
+                )}
+              </Column>
             </Row>
           </Row>
           {post.metadata.pillar && (

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { JeremyBio } from "@/components/JeremyBio";
 import { BroadcastHero } from "@/components/home/BroadcastHero";
 import { PhotoPreview } from "@/components/gallery/PhotoPreview";
 import { TravelSeries } from "@/components/blog/TravelSeries";
@@ -48,7 +49,7 @@ export default function Home() {
       <section id="contact" className="home-section home-about" aria-label="About and contact">
         <div>
           <h2>About Jeremy.</h2>
-          <p>Jeremy leads AI at Travel Counsellors. Before that, he co-founded Neural Voice and worked with travel businesses on voice AI.</p>
+          <p><JeremyBio /> He previously co-founded Neural Voice and worked with travel businesses on voice AI.</p>
           <Link className="broadcast-button" href="/about">Jeremy’s background</Link>
         </div>
         <div>
