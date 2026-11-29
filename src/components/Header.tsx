@@ -8,8 +8,7 @@ import { person } from "@/resources/person";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  ["/work", "Work"], ["/blog", "Writing"], ["/about", "About"],
-  ["/news", "Press"], ["/gallery", "Gallery"],
+  ["/blog", "Watch & read"], ["/about", "About Jeremy"], ["/news", "Travel press"],
 ] as const;
 
 export function Header() {

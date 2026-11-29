@@ -1,6 +1,6 @@
 # Jeremy Smith - Portfolio
 
-Professional portfolio website showcasing my work as an entrepreneur and technology leader.
+Jeremy Smith’s AI in travel series for UK travel leaders and agents, with a public archive of earlier work.
 
 ## Quick Start
 
@@ -36,14 +36,14 @@ Main content is configured in `src/resources/content.tsx`:
 - Projects
 - Blog settings
 
-### Add Blog Posts
-Create new `.mdx` files in `src/app/blog/posts/`
+### Publish a video or monthly article
+Follow the [editorial workflow](src/content/travel/README.md). New series pieces live in `src/content/travel/`. Existing essays retain their URLs in the writing archive.
 
 ### Add Projects
 Create new `.mdx` files in `src/app/work/projects/`
 
 ### Update Images
-- Profile photo: `public/images/1726940932303.jpeg`
+- Profile photo: `public/images/jeremy-smith-portrait.webp`
 - Project images: `public/images/projects/[project-name]/`
 - Gallery photos: `public/images/gallery/`
 

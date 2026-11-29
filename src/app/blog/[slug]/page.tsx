@@ -1,3 +1,4 @@
+import { pillars } from "@/resources/travel";
 import { pageMetadata, PageSchema } from "@/utils/seo";
 import { notFound } from "next/navigation";
 import { HeadingNav } from "@/components/ArticleNavigation";
@@ -16,7 +17,7 @@ import {
 } from "@once-ui-system/core";
 import { baseURL, blog, person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
-import { getPosts } from "@/utils/utils";
+import { getBlogPosts } from "@/utils/utils";
 import { Metadata } from "next";
 import { Posts } from "@/components/blog/Posts";
 import { ShareSection } from "@/components/blog/ShareSection";
@@ -24,7 +25,7 @@ import { ShareSection } from "@/components/blog/ShareSection";
 export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const posts = getPosts(["src", "app", "blog", "posts"]);
+  const posts = getBlogPosts();
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -34,7 +35,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 async function getArticle({ params }: Props) {
   const { slug } = await params;
-  const post = getPosts(["src", "app", "blog", "posts"]).find((entry) => entry.slug === slug);
+  const post = getBlogPosts().find((entry) => entry.slug === slug);
   if (!post) notFound();
   const { metadata } = post;
   const page = {
@@ -61,8 +62,8 @@ export default async function Blog(props: Props) {
         <Column as="section" maxWidth="m" horizontal="center" gap="l" paddingTop="24">
           <PageSchema page={page} type="BlogPosting" />
           <Column maxWidth="s" gap="16" horizontal="center" align="center">
-            <SmartLink href="/blog">
-              <Text variant="label-strong-m">Blog</Text>
+            <SmartLink href={post.metadata.pillar ? "/blog" : "/blog#archive"}>
+              <Text variant="label-strong-m">{post.metadata.pillar ? "AI in travel" : "Writing archive"}</Text>
             </SmartLink>
             <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
               {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
@@ -78,6 +79,16 @@ export default async function Blog(props: Props) {
               </Text>
             </Row>
           </Row>
+          {post.metadata.pillar && (
+            <div className="recording-links">
+              <span className="archive-meta">{pillars[post.metadata.pillar].title} · {post.metadata.format === "video" ? "Short video" : "Monthly article"}</span>
+              <div className="channel-links">
+                {post.metadata.linkedin && <a href={post.metadata.linkedin}>Watch on LinkedIn</a>}
+                {post.metadata.format === "article" && post.metadata.linkedinArticle && <a href={post.metadata.linkedinArticle}>Read the article on LinkedIn</a>}
+                {post.metadata.tiktok && <a href={post.metadata.tiktok}>Watch on TikTok</a>}
+              </div>
+            </div>
+          )}
           {post.metadata.image && (
             <Media
               src={post.metadata.image}
@@ -96,20 +107,22 @@ export default async function Blog(props: Props) {
             {post.metadata.canonical && (
               <Text variant="body-default-s" onBackground="neutral-weak" marginTop="24">
                 First published on{" "}
-                <SmartLink href={post.metadata.canonical}>jeremysnr.github.io</SmartLink>.
+                <SmartLink href={post.metadata.canonical}>{new URL(post.metadata.canonical).hostname}</SmartLink>.
               </Text>
             )}
           </Column>
 
           <ShareSection title={post.metadata.title} url={`${baseURL}${blog.path}/${post.slug}`} />
 
-          <Column fillWidth gap="40" horizontal="center" marginTop="40">
-            <Line maxWidth="40" />
-            <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
-              Recent posts
-            </Heading>
-            <Posts exclude={[post.slug]} range={[1, 2]} columns="2" thumbnail direction="column" />
-          </Column>
+          {post.metadata.pillar ? (
+            <SmartLink href="/blog">More AI in travel videos and articles</SmartLink>
+          ) : (
+            <Column fillWidth gap="40" horizontal="center" marginTop="40">
+              <Line maxWidth="40" />
+              <Heading as="h2" variant="heading-strong-xl" marginBottom="24">Earlier essays</Heading>
+              <Posts exclude={[post.slug]} range={[1, 2]} columns="2" thumbnail direction="column" />
+            </Column>
+          )}
           <ScrollToHash />
         </Column>
       </Row>

@@ -15,7 +15,13 @@ test("search metadata and feed agree with the public pages", async ({ page, requ
     if (document.querySelector("parsererror")) throw new Error("Invalid RSS XML");
     return Array.from(document.querySelectorAll("item > link"), element => element.textContent);
   }, await feed.text());
-  expect(articles.length).toBeGreaterThan(0);
+  // The new series may launch before Jeremy publishes the first recording.
+  const index = await request.get("/blog");
+  const seriesUrls = await page.evaluate(html => Array.from(
+    new DOMParser().parseFromString(html, "text/html").querySelectorAll(".series-list li > a"),
+    link => link.getAttribute("href"),
+  ), await index.text());
+  expect(articles.map(url => new URL(url).pathname).sort()).toEqual(seriesUrls.sort());
 
   for (const url of new Set([...urls, ...articles])) {
     const response = await request.get(new URL(url).pathname);
@@ -56,4 +62,19 @@ test("gallery previews load and open a larger image on demand", async ({ page })
   await expect.poll(() => photo.locator("dialog img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await page.keyboard.press("Escape");
   await expect(photo.getByRole("button", { name: /^Enlarge/ })).toBeFocused();
+});
+
+
+test("the travel series leads to trade coverage and retains the writing archive", async ({ page }) => {
+  await page.goto("/blog");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI in travel.");
+  await page.getByText("Earlier essays on AI and policy", { exact: true }).click();
+  const essay = page.locator("#archive li a").first();
+  await essay.click();
+  await expect(page.getByRole("link", { name: "Writing archive" })).toBeVisible();
+  await page.goto("/news");
+  await expect(page.locator("header + .press-list")).toContainText("Travel Weekly");
+  await expect(page.locator("header + .press-list")).not.toContainText("AI Steve");
+  await page.getByText("Earlier coverage and recognition", { exact: true }).click();
+  await expect(page.locator(".earlier-writing")).toContainText("AI Steve");
 });

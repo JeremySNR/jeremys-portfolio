@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export function BroadcastHero() {
+export function BroadcastHero({ action }: { action: { href: string; label: string } }) {
   const section = useRef<HTMLElement>(null);
   const poster = useRef<HTMLImageElement>(null);
 
@@ -52,21 +52,34 @@ export function BroadcastHero() {
 
   return (
     <section ref={section} className="broadcast-hero" aria-labelledby="hero-name">
-      <h1 id="hero-name" className="sr-only">
-        Jeremy Smith — AI in travel and open-source software
-      </h1>
       <picture className="hero-art">
-        <source media="(max-width: 700px)" type="image/avif" srcSet="/broadcast/mobile3.avif" width={780} height={720} />
         <source
           media="(max-width: 700px)"
-          srcSet="/broadcast/mobile3.webp"
+          type="image/avif"
+          srcSet="/broadcast/jeremy-smith-mobile.avif 780w, /broadcast/jeremy-smith-mobile@2x.avif 1560w"
+          sizes="100vw"
           width={780}
           height={720}
         />
-        <source type="image/avif" srcSet="/broadcast/hero3.avif" width={1600} height={667} />
+        <source
+          media="(max-width: 700px)"
+          srcSet="/broadcast/jeremy-smith-mobile.webp 780w, /broadcast/jeremy-smith-mobile@2x.webp 1560w"
+          sizes="100vw"
+          width={780}
+          height={720}
+        />
+        <source
+          type="image/avif"
+          srcSet="/broadcast/jeremy-smith-hero.avif 1600w, /broadcast/jeremy-smith-hero@2x.avif 3200w"
+          sizes="100vw"
+          width={1600}
+          height={667}
+        />
         <img
           ref={poster}
-          src="/broadcast/hero3.webp"
+          src="/broadcast/jeremy-smith-hero.webp"
+          srcSet="/broadcast/jeremy-smith-hero.webp 1600w, /broadcast/jeremy-smith-hero@2x.webp 3200w"
+          sizes="100vw"
           width="1600"
           height="667"
           alt=""
@@ -74,17 +87,16 @@ export function BroadcastHero() {
         />
       </picture>
       <div className="hero-intro">
-        <h2>
-          My take
-          <br /> on AI.
-        </h2>
-        <a className="broadcast-button" href="#portfolio">
-          Explore my work
+        <h1 id="hero-name">
+          <span className="sr-only">Jeremy Smith on </span>AI in<br /> travel.
+        </h1>
+        <a className="broadcast-button" href={action.href}>
+          {action.label}
         </a>
       </div>
       <p className="hero-bio">
-        I lead AI at Travel Counsellors. I founded Neural Voice and build open-source tools for
-        people who work with audio and video.
+        Jeremy Smith leads AI at Travel Counsellors. What does AI actually change for the people
+        running travel businesses and the agents selling holidays?
       </p>
     </section>
   );
