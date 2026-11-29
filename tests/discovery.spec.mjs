@@ -8,6 +8,9 @@ test("search metadata and feed agree with the public pages", async ({ page, requ
     return Array.from(document.querySelectorAll("loc"), element => element.textContent);
   }, await sitemap.text());
   expect(urls.map(url => new URL(url).pathname)).toContain("/work/clip-forge");
+  for (const url of urls) expect(new URL(url).origin).toBe("https://www.jeremysaiport.com");
+  const robots = await request.get("/robots.txt");
+  expect(await robots.text()).toContain("Sitemap: https://www.jeremysaiport.com/sitemap.xml");
   const feed = await request.get("/api/rss");
   expect(feed.headers()["content-type"]).toContain("application/rss+xml");
   const articles = await page.evaluate(xml => {
@@ -42,6 +45,9 @@ test("search metadata and feed agree with the public pages", async ({ page, requ
     expect(info.description, url).toBeTruthy();
     expect(new URL(info.schema.url).href, url).toBe(new URL(info.canonical).href);
     expect(new URL(info.ogUrl).href, url).toBe(new URL(info.canonical).href);
+    const author = info.schema.mainEntity || info.schema.author;
+    expect(author["@id"]).toBe("https://www.jeremysaiport.com/about#jeremy-smith");
+    expect(author.sameAs).toContain("https://www.itt.co.uk/jeremy-smith");
     if (urls.includes(url)) {
       expect(new URL(info.canonical).href).toBe(url);
     } else {
