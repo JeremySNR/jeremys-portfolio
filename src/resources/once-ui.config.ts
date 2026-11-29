@@ -11,7 +11,7 @@ import type {
 } from "@/types";
 
 // This is the public portfolio address used in share cards, feeds and the sitemap.
-const baseURL: string = "https://jeremys-portfolio-8ueo.vercel.app";
+const baseURL: string = "https://www.jeremysaiport.com";
 
 const routes: RoutesConfig = {
   "/": true,

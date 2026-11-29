@@ -54,7 +54,11 @@ export function PageSchema({ page, type = "WebPage" }: { page: Page; type?: Page
     jobTitle: person.role,
     url: absolute("/about"),
     image: absolute(person.avatar),
-    sameAs: social.filter(({ name }) => name === "GitHub" || name === "LinkedIn").map(({ link }) => link),
+    sameAs: [
+      ...social.filter(({ name }) => name === "GitHub" || name === "LinkedIn").map(({ link }) => link),
+      "https://www.itt.co.uk/jeremy-smith",
+    ],
+    knowsAbout: ["AI in travel", "Travel AI", "Travel technology", "AI adoption"],
   };
   const schema = {
     "@context": "https://schema.org",
