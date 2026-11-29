@@ -1,35 +1,16 @@
-import { Column, Meta, Schema } from "@once-ui-system/core";
+import { pageMetadata, PageSchema } from "@/utils/seo";
 import GalleryView from "@/components/gallery/GalleryView";
-import { baseURL, gallery, person } from "@/resources";
+import { gallery } from "@/resources";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: gallery.title,
-    description: gallery.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(gallery.title)}`,
-    path: gallery.path,
-  });
-}
+export const metadata = pageMetadata(gallery);
 
 export default function Gallery() {
   return (
-    <Column maxWidth="l" gap="l">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        title={gallery.title}
-        description={gallery.description}
-        path={gallery.path}
-        image={`/api/og/generate?title=${encodeURIComponent(gallery.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${gallery.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
+    <div className="gallery-index">
+      <PageSchema page={gallery} type="ImageGallery" />
       <h1 className="broadcast-title">Gallery.</h1>
+      <p className="index-intro">A few moments from the TC Together stage, the Neural Voice stand and Westminster.</p>
       <GalleryView />
-    </Column>
+    </div>
   );
 }

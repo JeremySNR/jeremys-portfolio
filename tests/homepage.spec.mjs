@@ -64,7 +64,7 @@ test("desktop opening waits for a delayed portrait and runs once", async ({ page
   await page.emulateMedia({ reducedMotion: "no-preference" });
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  await page.route("**/broadcast/hero3.webp", async route => {
+  await page.route(/\/broadcast\/hero3\.(avif|webp)$/, async route => {
     await gate;
     await route.continue();
   });

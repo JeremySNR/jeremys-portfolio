@@ -4,11 +4,11 @@ import path from "node:path";
 
 export const runtime = "nodejs";
 
+const posterFont = readFile(path.join(process.cwd(), "public/broadcast/fonts/BarlowCondensed-BlackItalic.ttf"));
+
 export async function GET(request: Request) {
   const title = new URL(request.url).searchParams.get("title") || "My take on AI.";
-  const font = await readFile(
-    path.join(process.cwd(), "public/broadcast/fonts/BarlowCondensed-BlackItalic.ttf"),
-  );
+  const font = await posterFont;
 
   return new ImageResponse(
     <div
@@ -28,6 +28,6 @@ export async function GET(request: Request) {
       <span style={{ fontSize: title.length > 70 ? 76 : 104, lineHeight: 1 }}>{title}</span>
       <div style={{ width: 170, height: 14, background: "#ff784c" }} />
     </div>,
-    { width: 1200, height: 630, fonts: [{ name: "Broadcast", data: font, style: "normal" }] },
+    { width: 1200, height: 630, headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800" }, fonts: [{ name: "Broadcast", data: font, style: "normal" }] },
   );
 }

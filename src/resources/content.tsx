@@ -1,20 +1,10 @@
-import { About, Blog, Gallery, Home, News, Newsletter, Person, Social, Work } from "@/types";
-import { Line, Logo, Row, Text } from "@once-ui-system/core";
-
-const person: Person = {
-  firstName: "Jeremy",
-  lastName: "Smith",
-  name: `Jeremy Smith`,
-  role: "AI Innovation Partner & Founder",
-  avatar: "/images/1726940932303.jpeg",
-  email: "jezalexandersmith@gmail.com",
-  location: "Europe/London", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
-  languages: ["English"], // optional: Leave the array empty if you don't want to display languages
-};
+import type { About, Blog, Gallery, Home, News, Newsletter, Social, Work } from "@/types";
+import Link from "next/link";
+import { person } from "./person";
 
 const newsletter: Newsletter = {
   display: false,
-  title: <>Subscribe to {person.firstName}'s Newsletter</>,
+  title: <>Subscribe to {person.firstName}’s Newsletter</>,
   description: <>Updates on AI, entrepreneurship, and technology insights</>,
 };
 
@@ -47,8 +37,8 @@ const home: Home = {
   path: "/",
   image: "/broadcast/hero3.webp",
   label: "Home",
-  title: `${person.name} | AI, ideas and selected work`,
-  description: "Jeremy Smith on new AI releases, open-source tools, voice technology and multi-agent research.",
+  title: `${person.name} | AI in travel, voice technology and open source`,
+  description: "Explore Jeremy Smith’s work leading AI at Travel Counsellors, building Neural Voice, and researching how AI agents make decisions together.",
   headline: (
     <>
       AI leadership that ships products, wins revenue, and{" "}
@@ -58,22 +48,18 @@ const home: Home = {
   featured: {
     display: true,
     title: (
-      <Row gap="12" vertical="center">
-        <strong className="ml-4">Now</strong>{" "}
-        <Line background="brand-alpha-strong" vert height="20" />
-        <Text marginRight="4" onBackground="brand-medium">
-          AI Innovation Partner, Travel Counsellors
-        </Text>
-      </Row>
+      <>
+        <strong>Now</strong> · AI Innovation Partner, Travel Counsellors
+      </>
     ),
     href: "/about",
   },
   subline: (
     <>
-      I'm Jeremy. I lead AI transformation and strategy across Travel Counsellors, a £1.5bn
+      I’m Jeremy. I lead AI transformation and strategy across Travel Counsellors, a £1.5bn
       PE-backed travel group, after founding Neural Voice and raising £1m as a first-time CEO.
-      <br /> I've built sales teams from scratch, I work with Westminster on UK AI sovereignty, and
-      I'm still technical enough to build the product myself.
+      <br /> I’ve built sales teams from scratch, I work with Westminster on UK AI sovereignty, and
+      I’m still technical enough to build the product myself.
     </>
   ),
   press: {
@@ -118,8 +104,8 @@ const home: Home = {
 const about: About = {
   path: "/about",
   label: "About",
-  title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  title: `${person.name} | AI Innovation Partner and Neural Voice founder`,
+  description: `Jeremy Smith leads AI strategy at Travel Counsellors. Read about his work founding Neural Voice, his published research and his talks on AI in travel.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -136,18 +122,24 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        I'm a commercial leader and founder working at the sharp end of AI. I lead AI strategy and
-        product at Travel Counsellors, a £1.5bn PE-backed travel group, after founding Neural Voice,
-        where I raised nearly £1m as a first-time CEO, won an Innovate UK grant against 2,250 other
-        businesses, and took an enterprise platform from an idea to revenue with the UK's largest
-        travel companies as clients. I sit on the board of the Institute of Travel &amp; Tourism as
-        a Director, and I was named one of TTG's 30 Under 30. That work keeps pulling me into
-        national AI policy too: I collaborate with Westminster on strategy for UK AI sovereignty,
-        work with the Yorkshire APPG on AI strategy and deployment, campaign for AI funding in the
-        North of England, and building AI Mark put me in direct conversation with OpenAI's policy
-        leadership. What makes me unusual is range: I can own the strategy, raise the money, close
-        the deals, and hire the team, and then sit down and build the product myself. On the side I
-        ship open-source AI tools and publish research on multi-agent systems.
+        <p>
+          I lead AI strategy and product at Travel Counsellors, a £1.5bn travel group.
+          Before that I co-founded <Link href="/work/neural-voice">Neural Voice</Link>.
+          As a first-time CEO I raised nearly £1m, won an Innovate UK grant and built a
+          voice platform used by some of the UK’s largest travel companies.
+        </p>
+        <p>
+          I’m a director of the Institute of Travel &amp; Tourism and one of TTG’s 30 Under 30.
+          I work with Westminster and the Yorkshire APPG on UK AI strategy and campaign for
+          <Link href="/blog/ai-funding-desert-yorkshire"> AI funding outside London</Link>.
+          Building <Link href="/work/ai-mark">AI Mark</Link> brought me into conversation
+          with OpenAI’s policy leadership.
+        </p>
+        <p>
+          I still write software myself. Alongside my work in travel, I build
+          <Link href="/work/clip-forge"> open-source video tools</Link> and research
+          <Link href="/work/pluribus"> how to preserve dissent among AI agents</Link>.
+        </p>
       </>
     ),
   },
@@ -170,7 +162,7 @@ const about: About = {
           </>,
           <>
             Gave the keynote at TC Together in Manchester, walking counsellors and senior leadership
-            through where we're taking AI
+            through where we’re taking AI
           </>,
         ],
         images: [
@@ -204,7 +196,7 @@ const about: About = {
           </>,
           <>
             Featured on BBC, ITV, Fox News, NBC, The Independent, Travel Weekly; keynote at ITT
-            'Humans vs AI' with industry C-suite executives
+            ‘Humans vs AI’ with industry C-suite executives
           </>,
           <>
             Invited to Downing Street for AI policy work with Labour government; presented at
@@ -324,7 +316,7 @@ const about: About = {
           <>
             A study of multi-agent language systems exploring whether agents can coordinate through
             a shared latent buffer rather than text. Phase 1 introduces a text-level blackboard with
-            cross-inhibition and a structurally protected dissenter ("Carol"); Phase 2 introduces
+            cross-inhibition and a structurally protected dissenter (“Carol”); Phase 2 introduces
             the Latent Resonance Loop, with Behaviourally-Aligned Prefix Codecs and TIES-inspired
             conflict resolution. Demonstrates that protected dissent and latent-space conflict
             resolution can produce emergent shared representations distinct from any individual
@@ -446,8 +438,8 @@ const about: About = {
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
-  title: "Writing on AI, travel, and building businesses",
-  description: `Read what ${person.name} has been up to recently`,
+  title: "AI funding, safety and UK policy | Jeremy Smith",
+  description: `Essays by Jeremy Smith on who funds British AI, what agent safety research reveals, and how policy decisions affect founders outside London.`,
   // Create new blog posts by adding a new .mdx file to app/blog/posts
   // All posts will be listed on the /blog route
 };
@@ -455,8 +447,8 @@ const blog: Blog = {
 const work: Work = {
   path: "/work",
   label: "Work",
-  title: `Projects – ${person.name}`,
-  description: `Ventures, products, and research by ${person.name}`,
+  title: `AI projects and open-source software | ${person.name}`,
+  description: `Explore Jeremy Smith’s project archive, from Neural Voice and AI Steve to open-source video tools and Pluribus, his research on dissent among AI agents.`,
   // Create new project pages by adding a new .mdx file to app/blog/posts
   // All projects will be listed on the /home and /work routes
 };
@@ -464,73 +456,84 @@ const work: Work = {
 const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
-  title: `Photo gallery – ${person.name}`,
-  description: `A photo collection by ${person.name}`,
-  // Images by https://lorant.one
-  // These are placeholder images, replace with your own
+  title: `Talks, interviews and events in photos | ${person.name}`,
+  description: `Photos from Jeremy Smith’s TC Together keynote, Neural Voice events, studio interviews and visits to Westminster.`,
   images: [
     {
       src: "/images/gallery/tc-together-keynote.jpg",
+      preview: "/broadcast/photos/tc-together-keynote",
       alt: "Jeremy speaking to camera in a busy TC Together conference hall.",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/studio-interview.jpg",
+      preview: "/broadcast/photos/studio-interview",
       alt: "Jeremy seated for a studio interview.",
       orientation: "vertical",
     },
     {
       src: "/images/gallery/IMG-20250402-WA0027.jpg",
+      preview: "/broadcast/photos/IMG-20250402-WA0027",
       alt: "A panel on stage at the Network ITT and Debate ITT event.",
       orientation: "vertical",
     },
     {
       src: "/images/gallery/IMG-20251014-WA0001.jpg",
+      preview: "/broadcast/photos/IMG-20251014-WA0001",
       alt: "Jeremy in conversation with two guests at a reception.",
       orientation: "vertical",
     },
     {
       src: "/images/gallery/ROZ_8680.jpg",
+      preview: "/broadcast/photos/ROZ_8680",
       alt: "Jeremy standing by a kitchen counter at the Force24 office.",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/PXL_20250319_123231055.jpg",
+      preview: "/broadcast/photos/PXL_20250319_123231055",
       alt: "Jeremy at a Neural Voice stand promoting voice AI agents.",
       orientation: "vertical",
     },
     {
       src: "/images/gallery/1241067471_HIGH.jpg",
+      preview: "/broadcast/photos/1241067471_HIGH",
       alt: "Jeremy holding a glowing lightsaber under purple lighting.",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/PXL_20250916_170927338.jpg",
+      preview: "/broadcast/photos/PXL_20250916_170927338",
       alt: "Jeremy taking a street selfie with a guest near the London Eye.",
       orientation: "vertical",
     },
     {
       src: "/images/gallery/IMG20230809090847_01.jpg",
+      preview: "/broadcast/photos/IMG20230809090847_01",
       alt: "Jeremy holding an open laptop outdoors.",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/PXL_20251013_202014559.NIGHT.jpg",
+      preview: "/broadcast/photos/PXL_20251013_202014559.NIGHT",
       alt: "Jeremy outside the black front door of 10 Downing Street.",
       orientation: "vertical",
     },
     {
       src: "/images/gallery/IMG-20221207-WA0034.jpg",
+      preview: "/broadcast/photos/IMG-20221207-WA0034",
       alt: "Jeremy presenting beside a screen in a wood-panelled hall.",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/1_20240223_121141_0000.png",
+      preview: "/broadcast/photos/1_20240223_121141_0000",
       alt: "Jeremy on a Neural Voice video cover about booking a sales meeting with AI.",
       orientation: "horizontal",
     },
     {
       src: "/images/gallery/20231121_103712_0000.png",
+      preview: "/broadcast/photos/20231121_103712_0000",
       alt: "Jeremy on a Sales Compass video cover about pitching on a rollercoaster.",
       orientation: "vertical",
     },
@@ -545,12 +548,12 @@ const gallery: Gallery = {
 const news: News = {
   path: "/news",
   label: "News",
-  title: `In the news – ${person.name}`,
-  description: `Where ${person.name} and his work have been featured in the press`,
+  title: `Press coverage of AI Steve and Neural Voice | ${person.name}`,
+  description: `Read reporting on AI Steve, AI Mark and Neural Voice, including interviews and coverage from the BBC, WIRED and The Washington Post.`,
   intro: (
     <>
-      A running list of where my work has turned up. Some of it people loved, a fair bit of it
-      people loved to hate. Either way, here it all is.
+      When we built AI Steve, voters could ring up an election candidate and talk policy.
+      Here’s how reporters covered that experiment, AI Mark and our work at Neural Voice.
     </>
   ),
   items: [

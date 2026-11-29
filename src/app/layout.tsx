@@ -4,21 +4,14 @@ import "@/resources/custom.css";
 
 import classNames from "classnames";
 
-import { Meta } from "@once-ui-system/core";
-import { Footer, Header, RouteGuard, Providers } from "@/components";
-import { baseURL, fonts, style, dataStyle, home } from "@/resources";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { RouteGuard } from "@/components/RouteGuard";
+import { ThemeProvider } from "@once-ui-system/core/contexts";
+import { fonts } from "@/resources/fonts";
+import { style, dataStyle } from "@/resources/once-ui.config";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: home.title,
-    description: home.description,
-    baseURL: baseURL,
-    path: home.path,
-    image: home.image,
-  });
-}
-
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -89,7 +82,7 @@ export default async function RootLayout({
         />
       </head>
       <body>
-        <Providers>
+        <ThemeProvider {...style}>
           <a className="skip-link" href="#content">
             Skip to content
           </a>
@@ -98,7 +91,7 @@ export default async function RootLayout({
             <RouteGuard>{children}</RouteGuard>
           </main>
           <Footer />
-        </Providers>
+        </ThemeProvider>
       </body>
     </html>
   );

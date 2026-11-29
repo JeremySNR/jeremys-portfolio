@@ -1,40 +1,21 @@
-import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
+import { pageMetadata, PageSchema } from "@/utils/seo";
+import { work } from "@/resources";
 import repositories from "@/components/work/public-repositories.json";
 import "./WorkDirectory.css";
 import { Projects } from "@/components/work/Projects";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: work.title,
-    description: work.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(work.title)}`,
-    path: work.path,
-  });
-}
+export const metadata = pageMetadata(work);
 
 export default function Work() {
   return (
-    <Column className="work-index" fillWidth paddingTop="24">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={work.path}
-        title={work.title}
-        description={work.description}
-        image={`/api/og/generate?title=${encodeURIComponent(work.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
-      <Heading marginBottom="l" variant="heading-strong-xl" align="center">
+    <div className="work-index">
+      <PageSchema page={work} type="CollectionPage" />
+      <h1 className="broadcast-title">
         Project archive.
-      </Heading>
-      <Projects selected={["clip-forge", "metachlorian", "modalore", "brink", "quillgon"]} />
-      <Projects exclude={["clip-forge", "metachlorian", "modalore", "brink", "quillgon"]} />
+      </h1>
+      <p className="index-intro">Case studies from the companies I’ve built, the software I use for editing video, and my research into how AI agents disagree.</p>
+      <Projects headingLevel="h2" selected={["clip-forge", "metachlorian", "modalore", "brink", "quillgon"]} />
+      <Projects headingLevel="h2" exclude={["clip-forge", "metachlorian", "modalore", "brink", "quillgon"]} />
       <section className="repo-directory" aria-labelledby="repo-heading">
         <h2 id="repo-heading">On GitHub.</h2>
         <p>My public repositories and contributions, grouped by what they do.</p>
@@ -54,6 +35,6 @@ export default function Work() {
           </details>
         ))}
       </section>
-    </Column>
+    </div>
   );
 }

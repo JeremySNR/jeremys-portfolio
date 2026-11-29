@@ -1,30 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Row, ToggleButton, useTheme } from "@once-ui-system/core";
+import { useEffect, useState } from "react";
+import { useTheme } from "@once-ui-system/core/contexts";
+import { HiOutlineMoon, HiOutlineSun } from "react-icons/hi2";
 
-export const ThemeToggle: React.FC = () => {
-  const { theme, setTheme } = useTheme();
+export function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
-  const [currentTheme, setCurrentTheme] = useState("light");
-
-  useEffect(() => {
-    setMounted(true);
-    setCurrentTheme(document.documentElement.getAttribute("data-theme") || "light");
-  }, []);
-
-  useEffect(() => {
-    setCurrentTheme(document.documentElement.getAttribute("data-theme") || "light");
-  }, [theme]);
-
-  const icon = currentTheme === "dark" ? "light" : "dark";
-  const nextTheme = currentTheme === "light" ? "dark" : "light";
-
+  useEffect(() => setMounted(true), []);
+  const next = resolvedTheme === "dark" ? "light" : "dark";
   return (
-    <ToggleButton
-      prefixIcon={icon}
-      onClick={() => setTheme(nextTheme)}
-      aria-label={`Switch to ${nextTheme} mode`}
-    />
+    <button type="button" className="theme-toggle" onClick={() => setTheme(next)} aria-label={mounted ? `Switch to ${next} mode` : "Switch colour theme"}>
+      <HiOutlineSun aria-hidden="true" className="theme-sun" />
+      <HiOutlineMoon aria-hidden="true" className="theme-moon" />
+    </button>
   );
-};
+}

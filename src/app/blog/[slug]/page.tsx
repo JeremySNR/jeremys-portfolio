@@ -1,11 +1,11 @@
+import { pageMetadata, PageSchema } from "@/utils/seo";
 import { notFound } from "next/navigation";
-import { CustomMDX, ScrollToHash } from "@/components";
+import { HeadingNav } from "@/components/ArticleNavigation";
+import { CustomMDX } from "@/components/mdx";
+import { ScrollToHash } from "@/components/ScrollToHash";
 import {
-  Meta,
-  Schema,
   Column,
   Heading,
-  HeadingNav,
   Icon,
   Row,
   Text,
@@ -14,13 +14,14 @@ import {
   Media,
   Line,
 } from "@once-ui-system/core";
-import { baseURL, about, blog, person } from "@/resources";
+import { baseURL, blog, person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { getPosts } from "@/utils/utils";
 import { Metadata } from "next";
-import React from "react";
 import { Posts } from "@/components/blog/Posts";
 import { ShareSection } from "@/components/blog/ShareSection";
+
+export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getPosts(["src", "app", "blog", "posts"]);
@@ -29,70 +30,36 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string | string[] }>;
-}): Promise<Metadata> {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug)
-    ? routeParams.slug.join("/")
-    : routeParams.slug || "";
+type Props = { params: Promise<{ slug: string }> };
 
-  const posts = getPosts(["src", "app", "blog", "posts"]);
-  let post = posts.find((post) => post.slug === slugPath);
-
-  if (!post) return {};
-
-  return Meta.generate({
-    title: post.metadata.title,
-    description: post.metadata.summary,
-    baseURL: baseURL,
-    image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
-    path: `${blog.path}/${post.slug}`,
-  });
+async function getArticle({ params }: Props) {
+  const { slug } = await params;
+  const post = getPosts(["src", "app", "blog", "posts"]).find((entry) => entry.slug === slug);
+  if (!post) notFound();
+  const { metadata } = post;
+  const page = {
+    path: `/blog/${post.slug}`,
+    title: metadata.title,
+    description: metadata.summary,
+    image: metadata.images[0] || metadata.image,
+    canonical: metadata.canonical,
+    publishedAt: metadata.publishedAt,
+  };
+  return { post, page };
 }
 
-export default async function Blog({ params }: { params: Promise<{ slug: string | string[] }> }) {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug)
-    ? routeParams.slug.join("/")
-    : routeParams.slug || "";
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  return pageMetadata((await getArticle(props)).page);
+}
 
-  let post = getPosts(["src", "app", "blog", "posts"]).find((post) => post.slug === slugPath);
-
-  if (!post) {
-    notFound();
-  }
-
-  const avatars =
-    post.metadata.team?.map((person) => ({
-      src: person.avatar,
-    })) || [];
-
+export default async function Blog(props: Props) {
+  const { post, page } = await getArticle(props);
   return (
     <Row fillWidth>
       <Row maxWidth={12} m={{ hide: true }} />
       <Row fillWidth horizontal="center">
         <Column as="section" maxWidth="m" horizontal="center" gap="l" paddingTop="24">
-          <Schema
-            as="blogPosting"
-            baseURL={baseURL}
-            path={`${blog.path}/${post.slug}`}
-            title={post.metadata.title}
-            description={post.metadata.summary}
-            datePublished={post.metadata.publishedAt}
-            dateModified={post.metadata.publishedAt}
-            image={
-              post.metadata.image ||
-              `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`
-            }
-            author={{
-              name: person.name,
-              url: `${baseURL}${about.path}`,
-              image: `${baseURL}${person.avatar}`,
-            }}
-          />
+          <PageSchema page={page} type="BlogPosting" />
           <Column maxWidth="s" gap="16" horizontal="center" align="center">
             <SmartLink href="/blog">
               <Text variant="label-strong-m">Blog</Text>
@@ -100,7 +67,8 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
               {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
             </Text>
-            <Heading variant="display-strong-m">{post.metadata.title}</Heading>
+            <Heading as="h1" variant="display-strong-m">{post.metadata.title}</Heading>
+            <Text as="p" variant="body-default-l">{post.metadata.summary}</Text>
           </Column>
           <Row marginBottom="32" horizontal="center">
             <Row gap="16" vertical="center">
@@ -116,7 +84,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
               alt={post.metadata.title}
               aspectRatio="16/9"
               priority
-              sizes="(min-width: 768px) 100vw, 768px"
+              sizes="(max-width: 768px) 92vw, 768px"
               border="neutral-alpha-weak"
               radius="l"
               marginTop="12"

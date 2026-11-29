@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 
 export function BroadcastHero() {
@@ -54,21 +53,23 @@ export function BroadcastHero() {
   return (
     <section ref={section} className="broadcast-hero" aria-labelledby="hero-name">
       <h1 id="hero-name" className="sr-only">
-        Jeremy Smith
+        Jeremy Smith — AI in travel and open-source software
       </h1>
       <picture className="hero-art">
+        <source media="(max-width: 700px)" type="image/avif" srcSet="/broadcast/mobile3.avif" width={780} height={720} />
         <source
           media="(max-width: 700px)"
           srcSet="/broadcast/mobile3.webp"
           width={780}
           height={720}
         />
+        <source type="image/avif" srcSet="/broadcast/hero3.avif" width={1600} height={667} />
         <img
           ref={poster}
           src="/broadcast/hero3.webp"
           width="1600"
           height="667"
-          alt="Jeremy Smith"
+          alt=""
           fetchPriority="high"
         />
       </picture>
@@ -77,13 +78,13 @@ export function BroadcastHero() {
           My take
           <br /> on AI.
         </h2>
-        <Link className="broadcast-button" href="#portfolio">
+        <a className="broadcast-button" href="#portfolio">
           Explore my work
-        </Link>
+        </a>
       </div>
       <p className="hero-bio">
-        I build AI at Travel Counsellors. Here’s my take on the new releases, big ideas and
-        arguments in AI.
+        I lead AI at Travel Counsellors. I founded Neural Voice and build open-source tools for
+        people who work with audio and video.
       </p>
     </section>
   );
