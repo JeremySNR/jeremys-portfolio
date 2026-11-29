@@ -1,6 +1,7 @@
 import type { About, Blog, Gallery, Home, News, Newsletter, Social, Work } from "@/types";
 import Link from "next/link";
 import { person } from "./person";
+import { channels } from "./travel";
 
 const newsletter: Newsletter = {
   display: false,
@@ -14,7 +15,7 @@ const social: Social = [
   {
     name: "LinkedIn",
     icon: "linkedin",
-    link: "https://linkedin.com/in/jsmithsales",
+    link: channels.linkedIn,
   },
   {
     name: "GitHub",
@@ -35,10 +36,10 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  image: "/broadcast/hero3.webp",
+  image: "/broadcast/jeremy-smith-share.jpg",
   label: "Home",
-  title: `${person.name} | AI in travel, voice technology and open source`,
-  description: "Explore Jeremy Smith’s work leading AI at Travel Counsellors, building Neural Voice, and researching how AI agents make decisions together.",
+  title: `AI in travel for UK travel leaders and agents | ${person.name}`,
+  description: "Jeremy Smith leads AI at Travel Counsellors. Short videos and monthly articles on what AI means for UK travel businesses and travel agents.",
   headline: (
     <>
       AI leadership that ships products, wins revenue, and{" "}
@@ -136,9 +137,8 @@ const about: About = {
           with OpenAI’s policy leadership.
         </p>
         <p>
-          I still write software myself. Alongside my work in travel, I build
-          <Link href="/work/clip-forge"> open-source video tools</Link> and research
-          <Link href="/work/pluribus"> how to preserve dissent among AI agents</Link>.
+          My <Link href="/blog">AI in travel series</Link> is for travel leaders deciding where
+          to invest and agents asking what the technology means for their day-to-day work.
         </p>
       </>
     ),
@@ -438,8 +438,8 @@ const about: About = {
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
-  title: "AI funding, safety and UK policy | Jeremy Smith",
-  description: `Essays by Jeremy Smith on who funds British AI, what agent safety research reveals, and how policy decisions affect founders outside London.`,
+  title: "AI in travel videos and articles | Jeremy Smith",
+  description: `Jeremy Smith’s short videos and monthly articles on AI in travel. Inside the work, this week’s news and practical how-to pieces for travel teams.`,
   // Create new blog posts by adding a new .mdx file to app/blog/posts
   // All posts will be listed on the /blog route
 };
@@ -548,12 +548,11 @@ const gallery: Gallery = {
 const news: News = {
   path: "/news",
   label: "News",
-  title: `Press coverage of AI Steve and Neural Voice | ${person.name}`,
-  description: `Read reporting on AI Steve, AI Mark and Neural Voice, including interviews and coverage from the BBC, WIRED and The Washington Post.`,
+  title: `AI in the travel trade press | ${person.name}`,
+  description: `Travel Weekly, TTG and Travolution on Jeremy Smith’s work in travel AI, with an archive of earlier interviews and press coverage.`,
   intro: (
     <>
-      When we built AI Steve, voters could ring up an election candidate and talk policy.
-      Here’s how reporters covered that experiment, AI Mark and our work at Neural Voice.
+      Reporting and interviews from the travel trade on Jeremy’s work at Travel Counsellors and Neural Voice.
     </>
   ),
   items: [

@@ -216,14 +216,14 @@ a {
 .hero-intro {
   left: 4%;
 }
-.hero-intro h2,
+.hero-intro h1,
 .home-section h2 {
   text-transform: uppercase;
   line-height: 0.91;
   margin: 0;
   font-size: clamp(44px, 5.5vw, 104px);
 }
-.hero-intro h2 {
+.hero-intro h1 {
   margin-bottom: 20px;
 }
 .hero-bio {
@@ -441,11 +441,11 @@ article a {
   .hero-intro {
     padding-left: 9%;
   }
-  .hero-intro h2 {
+  .hero-intro h1 {
     font-size: clamp(30px, 7.5vw, 46px);
     margin-bottom: 12px;
   }
-  .hero-intro h2 br {
+  .hero-intro h1 br {
     display: none;
   }
   .hero-intro .broadcast-button {
@@ -613,3 +613,16 @@ article a {
 .work-index > h1 { text-align: center; }
 .gallery-index > h1, .work-index > h1, .press-index h1 { margin: 0 0 1rem; }
 .missing-page { max-width: 48rem; }
+
+.series-index { max-width: 62rem; }
+.series-intro, .series-list p { max-width: 62ch; line-height: 1.5; }
+.series-intro, .series-index .index-intro { font-size: 1.125rem; }
+.series-list { list-style: none; padding: 0; }
+.series-list li { padding: 1.25rem 0; border-top: 1px solid; }
+.series-list li > a { display: block; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 700; }
+.series-list p { margin-bottom: 0; }
+.channel-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.channel-links a, .earlier-writing summary { padding-block: .75rem; text-underline-offset: .2em; }
+.earlier-writing { margin-block: 2rem; border-block: 1px solid; }
+.earlier-writing summary { cursor: pointer; font-weight: 700; }
+.earlier-writing li { margin-block: .75rem; }

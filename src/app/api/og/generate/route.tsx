@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 const posterFont = readFile(path.join(process.cwd(), "public/broadcast/fonts/BarlowCondensed-BlackItalic.ttf"));
 
 export async function GET(request: Request) {
-  const title = new URL(request.url).searchParams.get("title") || "My take on AI.";
+  const title = new URL(request.url).searchParams.get("title") || "AI in travel.";
   const font = await posterFont;
 
   return new ImageResponse(

@@ -1,4 +1,4 @@
-import { getPosts } from "@/utils/utils";
+import { getTravelPosts } from "@/utils/utils";
 import { baseURL, blog, person } from "@/resources";
 
 export const dynamic = "force-static";
@@ -9,8 +9,7 @@ function xml(value: string) {
 }
 
 export function GET() {
-  const posts = getPosts(["src", "app", "blog", "posts"])
-    .sort((a, b) => b.metadata.publishedAt.localeCompare(a.metadata.publishedAt));
+  const posts = getTravelPosts();
   const author = xml(`${person.email} (${person.name})`);
   const items = posts.map(({ slug, metadata }) => {
     const url = xml(new URL(`/blog/${slug}`, baseURL).href);

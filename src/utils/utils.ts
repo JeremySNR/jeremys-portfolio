@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { cache } from "react";
 import matter from "gray-matter";
+import { pillars, type TravelPillar } from "@/resources/travel";
 
 type Team = {
   name: string;
@@ -24,6 +25,12 @@ type Metadata = {
   source?: string;
   /** Original URL when the post was first published elsewhere */
   canonical?: string;
+  approved?: boolean;
+  pillar?: TravelPillar;
+  format?: "video" | "article";
+  linkedin?: string;
+  tiktok?: string;
+  linkedinArticle?: string;
 };
 
 import { notFound } from "next/navigation";
@@ -56,6 +63,12 @@ function readMDXFile(filePath: string) {
     link: data.link || "",
     source: data.source || "",
     canonical: data.canonical || "",
+    approved: data.approved === true,
+    pillar: data.pillar,
+    format: data.format,
+    linkedin: data.linkedin,
+    tiktok: data.tiktok,
+    linkedinArticle: data.linkedinArticle,
   };
 
   return { metadata, content };
@@ -79,3 +92,28 @@ export function getPosts(customPath = ["", "", "", ""]) {
   const postsDir = path.join(process.cwd(), ...customPath);
   return [...getMDXData(postsDir)];
 }
+
+export const getTravelPosts = cache(() => {
+  const posts = getPosts(["src", "content", "travel"]).filter(({ metadata }) => metadata.approved);
+  for (const { slug, metadata: m } of posts) {
+    if (!m.pillar || !Object.hasOwn(pillars, m.pillar) || !["video", "article"].includes(m.format || "")) {
+      throw new Error(`Check the pillar and format of approved travel piece "${slug}".`);
+    }
+    if (!m.title || !m.summary || typeof m.publishedAt !== "string" || !Number.isFinite(Date.parse(m.publishedAt))) {
+      throw new Error(`Add a title, summary and quoted publication date to "${slug}".`);
+    }
+    const links = [m.linkedin, m.tiktok, m.linkedinArticle, m.canonical].filter(Boolean);
+    if (!(m.linkedin || m.tiktok) || links.some(url => typeof url !== "string" || (!URL.canParse(url) || new URL(url).protocol !== "https:"))) {
+      throw new Error(`Add a public HTTPS recording link and check the publication URLs for "${slug}".`);
+    }
+  }
+  return posts.sort((a, b) => b.metadata.publishedAt.localeCompare(a.metadata.publishedAt));
+});
+
+export const getBlogPosts = cache(() => {
+  const posts = [...getTravelPosts(), ...getPosts(["src", "app", "blog", "posts"])];
+  if (new Set(posts.map(post => post.slug)).size !== posts.length) {
+    throw new Error("Each travel piece and archived essay needs its own URL slug.");
+  }
+  return posts;
+});
