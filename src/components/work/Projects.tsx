@@ -6,9 +6,10 @@ interface ProjectsProps {
   range?: [number, number?];
   exclude?: string[];
   selected?: string[];
+  headingLevel?: "h2" | "h3";
 }
 
-export function Projects({ range, exclude = [], selected }: ProjectsProps) {
+export function Projects({ range, exclude = [], selected, headingLevel: Heading = "h3" }: ProjectsProps) {
   const projects = getPosts(["src", "app", "work", "projects"])
     .filter((post) => !exclude.includes(post.slug))
     .sort((a, b) => b.metadata.publishedAt.localeCompare(a.metadata.publishedAt));
@@ -20,12 +21,13 @@ export function Projects({ range, exclude = [], selected }: ProjectsProps) {
   return (
     <div className="project-grid">
       {items.map(({ slug, metadata }) => (
-        <Link key={slug} href={`/work/${slug}`} className="project-link">
+        <Link key={slug} href={`/work/${slug}`} prefetch={false} className="project-link">
           {metadata.images[0] && (
             <div className="project-art">
               <Image
                 src={metadata.images[0]}
                 fill
+                unoptimized={metadata.images[0].startsWith("/broadcast/projects/")}
                 alt=""
                 sizes="(max-width: 600px) 100vw, (max-width: 940px) 50vw, 33vw"
               />
@@ -35,7 +37,7 @@ export function Projects({ range, exclude = [], selected }: ProjectsProps) {
             {metadata.publishedAt.slice(0, 4)}
             <span aria-hidden>↗</span>
           </div>
-          <h3>{metadata.title.split(":")[0]}</h3>
+          <Heading className="project-title">{metadata.title.split(":")[0]}</Heading>
           <p>{metadata.summary}</p>
         </Link>
       ))}

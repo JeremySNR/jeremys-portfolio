@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { cache } from "react";
 import matter from "gray-matter";
 
 type Team = {
@@ -50,7 +51,7 @@ function readMDXFile(filePath: string) {
     image: data.image || "",
     coverAlt: data.coverAlt,
     images: data.images || [],
-    tag: data.tag || [],
+    tag: data.tag,
     team: data.team || [],
     link: data.link || "",
     source: data.source || "",
@@ -60,7 +61,7 @@ function readMDXFile(filePath: string) {
   return { metadata, content };
 }
 
-function getMDXData(dir: string) {
+const getMDXData = cache((dir: string) => {
   const mdxFiles = getMDXFiles(dir);
   return mdxFiles.map((file) => {
     const { metadata, content } = readMDXFile(path.join(dir, file));
@@ -72,9 +73,9 @@ function getMDXData(dir: string) {
       content,
     };
   });
-}
+});
 
 export function getPosts(customPath = ["", "", "", ""]) {
   const postsDir = path.join(process.cwd(), ...customPath);
-  return getMDXData(postsDir);
+  return [...getMDXData(postsDir)];
 }

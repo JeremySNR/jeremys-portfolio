@@ -1,9 +1,8 @@
+import { pageMetadata, PageSchema } from "@/utils/seo";
 import { ArchivePhoto } from "@/components/ArchivePhoto";
 import { notFound } from "next/navigation";
 import { getPosts } from "@/utils/utils";
 import {
-  Meta,
-  Schema,
   AvatarGroup,
   Column,
   Heading,
@@ -13,11 +12,13 @@ import {
   Row,
   Line,
 } from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
-import { ScrollToHash, CustomMDX } from "@/components";
+import { CustomMDX } from "@/components/mdx";
+import { ScrollToHash } from "@/components/ScrollToHash";
 import { Metadata } from "next";
 import { Projects } from "@/components/work/Projects";
+
+export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
   const posts = getPosts(["src", "app", "work", "projects"]);
@@ -26,46 +27,30 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string | string[] }>;
-}): Promise<Metadata> {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug)
-    ? routeParams.slug.join("/")
-    : routeParams.slug || "";
+type Props = { params: Promise<{ slug: string }> };
 
-  const posts = getPosts(["src", "app", "work", "projects"]);
-  let post = posts.find((post) => post.slug === slugPath);
-
-  if (!post) return {};
-
-  return Meta.generate({
-    title: post.metadata.title,
-    description: post.metadata.summary,
-    baseURL: baseURL,
-    image: post.metadata.images[0] || post.metadata.image,
-    path: `${work.path}/${post.slug}`,
-  });
+async function getArticle({ params }: Props) {
+  const { slug } = await params;
+  const post = getPosts(["src", "app", "work", "projects"]).find((entry) => entry.slug === slug);
+  if (!post) notFound();
+  const { metadata } = post;
+  const page = {
+    path: `/work/${post.slug}`,
+    title: metadata.title,
+    description: metadata.summary,
+    image: metadata.images[0] || metadata.image,
+    canonical: metadata.canonical,
+    publishedAt: metadata.publishedAt,
+  };
+  return { post, page };
 }
 
-export default async function Project({
-  params,
-}: {
-  params: Promise<{ slug: string | string[] }>;
-}) {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug)
-    ? routeParams.slug.join("/")
-    : routeParams.slug || "";
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  return pageMetadata((await getArticle(props)).page);
+}
 
-  let post = getPosts(["src", "app", "work", "projects"]).find((post) => post.slug === slugPath);
-
-  if (!post) {
-    notFound();
-  }
-
+export default async function Project(props: Props) {
+  const { post, page } = await getArticle(props);
   const avatars =
     post.metadata.team?.map((person) => ({
       src: person.avatar,
@@ -73,21 +58,7 @@ export default async function Project({
 
   return (
     <Column as="section" className="case-study" maxWidth="m" horizontal="center" gap="l">
-      <Schema
-        as="blogPosting"
-        baseURL={baseURL}
-        path={`${work.path}/${post.slug}`}
-        title={post.metadata.title}
-        description={post.metadata.summary}
-        datePublished={post.metadata.publishedAt}
-        dateModified={post.metadata.publishedAt}
-        image={post.metadata.images[0] || post.metadata.image}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
+      <PageSchema page={page} type="Article" />
       <Column maxWidth="s" gap="16" horizontal="center" align="center">
         <SmartLink href="/work">
           <Text variant="label-strong-m">Projects</Text>
@@ -95,7 +66,8 @@ export default async function Project({
         <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
           {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
         </Text>
-        <Heading variant="display-strong-m">{post.metadata.title}</Heading>
+        <Heading as="h1" variant="display-strong-m">{post.metadata.title}</Heading>
+        <Text as="p" variant="body-default-l">{post.metadata.summary}</Text>
       </Column>
       <Row marginBottom="32" horizontal="center">
         <Row gap="16" vertical="center">
@@ -117,7 +89,9 @@ export default async function Project({
       {post.metadata.images.length > 0 && (
         <Media
           priority
+          unoptimized={post.metadata.images[0].startsWith("/broadcast/projects/")}
           aspectRatio="3 / 2"
+          sizes="(max-width: 800px) 92vw, 800px"
           radius="none"
           alt={post.metadata.coverAlt || post.metadata.title}
           src={post.metadata.images[0]}

@@ -1,40 +1,20 @@
-import { Column, Heading, Meta, Schema, Text } from "@once-ui-system/core";
-import { baseURL, about, person, news } from "@/resources";
-export async function generateMetadata() {
-  return Meta.generate({
-    title: news.title,
-    description: news.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(news.title)}`,
-    path: news.path,
-  });
-}
+import { pageMetadata, PageSchema } from "@/utils/seo";
+import { news } from "@/resources";
+export const metadata = pageMetadata(news);
 
 export default function News() {
   return (
-    <Column className="press-index" maxWidth="l" paddingTop="24" gap="xl">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={news.path}
-        title={news.title}
-        description={news.description}
-        image={`/api/og/generate?title=${encodeURIComponent(news.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
+    <div className="press-index">
+      <PageSchema page={news} type="CollectionPage" />
 
-      <Column maxWidth="s" gap="m">
-        <Heading as="h1" className="broadcast-title" variant="display-strong-xl">
+      <header>
+        <h1 className="broadcast-title">
           In the news
-        </Heading>
-        <Text variant="heading-default-xl" onBackground="neutral-weak">
+        </h1>
+        <p className="index-intro">
           {news.intro}
-        </Text>
-      </Column>
+        </p>
+      </header>
 
       <ul className="press-list">
         {news.items.map((item) => (
@@ -48,6 +28,6 @@ export default function News() {
           </li>
         ))}
       </ul>
-    </Column>
+    </div>
   );
 }

@@ -1,25 +1,23 @@
+import type { MetadataRoute } from "next";
 import { getPosts } from "@/utils/utils";
-import { baseURL, routes as routesConfig } from "@/resources";
+import { baseURL, protectedRoutes, routes } from "@/resources/once-ui.config";
 
-export default async function sitemap() {
-  const blogs = getPosts(["src", "app", "blog", "posts"]).map((post) => ({
-    url: `${baseURL}/blog/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = Object.entries(routes)
+    .filter(([, enabled]) => enabled)
+    .map(([path]) => path);
 
-  const works = getPosts(["src", "app", "work", "projects"]).map((post) => ({
-    url: `${baseURL}/work/${post.slug}`,
-    lastModified: post.metadata.publishedAt,
-  }));
+  for (const [section, directory] of [["blog", "posts"], ["work", "projects"]] as const) {
+    if (!routes[`/${section}`]) continue;
+    for (const { slug, metadata } of getPosts(["src", "app", section, directory])) {
+      const path = `/${section}/${slug}`;
+      if (!metadata.canonical || new URL(metadata.canonical, baseURL).href === new URL(path, baseURL).href) {
+        paths.push(path);
+      }
+    }
+  }
 
-  const activeRoutes = Object.keys(routesConfig).filter(
-    (route) => routesConfig[route as keyof typeof routesConfig],
-  );
-
-  const routes = activeRoutes.map((route) => ({
-    url: `${baseURL}${route !== "/" ? route : ""}`,
-    lastModified: new Date().toISOString().split("T")[0],
-  }));
-
-  return [...routes, ...blogs, ...works];
+  return paths
+    .filter((path) => !protectedRoutes[path as keyof typeof protectedRoutes])
+    .map((path) => ({ url: new URL(path, baseURL).href }));
 }

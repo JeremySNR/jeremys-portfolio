@@ -1,55 +1,38 @@
 import { getPosts } from "@/utils/utils";
 import { baseURL, blog, person } from "@/resources";
-import { NextResponse } from "next/server";
 
-export async function GET() {
-  const posts = getPosts(["src", "app", "blog", "posts"]);
+export const dynamic = "force-static";
 
-  // Sort posts by date (newest first)
-  const sortedPosts = posts.sort((a, b) => {
-    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+function xml(value: string) {
+  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&apos;");
+}
+
+export function GET() {
+  const posts = getPosts(["src", "app", "blog", "posts"])
+    .sort((a, b) => b.metadata.publishedAt.localeCompare(a.metadata.publishedAt));
+  const author = xml(`${person.email} (${person.name})`);
+  const items = posts.map(({ slug, metadata }) => {
+    const url = xml(new URL(`/blog/${slug}`, baseURL).href);
+    return `<item>
+      <title>${xml(metadata.title)}</title><link>${url}</link><guid>${url}</guid>
+      <pubDate>${new Date(metadata.publishedAt).toUTCString()}</pubDate>
+      <description>${xml(metadata.summary)}</description><author>${author}</author>
+      ${metadata.tag ? `<category>${xml(metadata.tag)}</category>` : ""}
+      ${metadata.image ? `<media:thumbnail url="${xml(new URL(metadata.image, baseURL).href)}" />` : ""}
+    </item>`;
   });
-
-  // Generate RSS XML
-  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>${blog.title}</title>
-    <link>${baseURL}/blog</link>
-    <description>${blog.description}</description>
-    <language>en</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <title>${xml(blog.title)}</title><link>${baseURL}/blog</link>
+    <description>${xml(blog.description)}</description><language>en-GB</language>
+    ${posts.length ? `<lastBuildDate>${new Date(posts[0].metadata.publishedAt).toUTCString()}</lastBuildDate>` : ""}
     <atom:link href="${baseURL}/api/rss" rel="self" type="application/rss+xml" />
-    <managingEditor>${person.email || "noreply@example.com"} (${person.name})</managingEditor>
-    <webMaster>${person.email || "noreply@example.com"} (${person.name})</webMaster>
-    <image>
-      <url>${baseURL}${person.avatar || "/images/1726940932303.jpeg"}</url>
-      <title>${blog.title}</title>
-      <link>${baseURL}/blog</link>
-    </image>
-    ${sortedPosts
-      .map(
-        (post) => `
-    <item>
-      <title>${post.metadata.title}</title>
-      <link>${baseURL}/blog/${post.slug}</link>
-      <guid>${baseURL}/blog/${post.slug}</guid>
-      <pubDate>${new Date(post.metadata.publishedAt).toUTCString()}</pubDate>
-      <description><![CDATA[${post.metadata.summary}]]></description>
-      ${post.metadata.image ? `<enclosure url="${baseURL}${post.metadata.image}" type="image/jpeg" />` : ""}
-      ${post.metadata.tag ? `<category>${post.metadata.tag}</category>` : ""}
-      <author>${person.email || "noreply@example.com"} (${person.name})</author>
-    </item>`,
-      )
-      .join("")}
+    <managingEditor>${author}</managingEditor>
+    <image><url>${xml(new URL(person.avatar, baseURL).href)}</url><title>${xml(blog.title)}</title><link>${baseURL}/blog</link></image>
+    ${items.join("\n")}
   </channel>
 </rss>`;
-
-  // Return the RSS XML with the appropriate content type
-  return new NextResponse(rssXml, {
-    headers: {
-      "Content-Type": "application/xml",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
-    },
-  });
+  return new Response(feed, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
 }

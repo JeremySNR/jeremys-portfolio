@@ -1,22 +1,15 @@
-import { Meta, Schema } from "@once-ui-system/core";
+import { PhotoPreview } from "@/components/gallery/PhotoPreview";
+import { pageMetadata, PageSchema } from "@/utils/seo";
 import Image from "next/image";
 import { BroadcastHero } from "@/components/home/BroadcastHero";
 import { ArchiveHighlights } from "@/components/home/ArchiveHighlights";
 import "./HomeUpdates.css";
 import Link from "next/link";
-import { about, baseURL, home, person } from "@/resources";
+import { home, person } from "@/resources";
 import { getPosts } from "@/utils/utils";
 import { Projects } from "@/components/work/Projects";
 
-export function generateMetadata() {
-  return Meta.generate({
-    title: home.title,
-    description: home.description,
-    baseURL,
-    path: home.path,
-    image: home.image,
-  });
-}
+export const metadata = pageMetadata(home);
 
 export default function Home() {
   const posts = getPosts(["src", "app", "blog", "posts"])
@@ -24,15 +17,7 @@ export default function Home() {
     .slice(0, 3);
   return (
     <div className="broadcast-home">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={home.path}
-        title={home.title}
-        description={home.description}
-        image={home.image}
-        author={{ name: person.name, url: baseURL + about.path, image: baseURL + person.avatar }}
-      />
+      <PageSchema page={home} type="WebPage" />
       <BroadcastHero />
       <section id="portfolio" className="home-section">
         <div className="index-heading">
@@ -42,11 +27,13 @@ export default function Home() {
         <article className="flagship">
           <Link
             href="/work/clip-forge"
+            prefetch={false}
             className="flagship-art"
             aria-label="Read the Cutawan case study"
           >
             <Image
               src="/broadcast/projects/clip-forge.webp"
+              unoptimized
               alt="A mechanical splicer cutting a strip of film."
               width={764}
               height={508}
@@ -62,7 +49,7 @@ export default function Home() {
               timeline to your editor.
             </p>
             <div className="feature-links">
-              <Link className="broadcast-button" href="/work/clip-forge">
+              <Link className="broadcast-button" href="/work/clip-forge" prefetch={false}>
                 Inside Cutawan
               </Link>
               <a href="https://github.com/JeremySNR/cutawan">View on GitHub ↗</a>
@@ -73,13 +60,13 @@ export default function Home() {
       </section>
       <section className="home-section home-writing">
         <div className="index-heading">
-          <h2>On my mind.</h2>
+          <h2>Writing on AI.</h2>
           <Link href="/blog">All writing ↗</Link>
         </div>
         {posts.map(({ slug, metadata }) => (
-          <Link className="index-row" key={slug} href={`/blog/${slug}`}>
+          <Link className="index-row" prefetch={false} key={slug} href={`/blog/${slug}`}>
             <span>{metadata.title}</span>
-            <small>{metadata.publishedAt.slice(0, 10)}</small>
+            <small><time dateTime={metadata.publishedAt}>{metadata.publishedAt.slice(0, 10)}</time></small>
           </Link>
         ))}
       </section>
@@ -91,21 +78,20 @@ export default function Home() {
         </div>
         <div className="gallery-strip">
           {[
-            ["studio-interview.jpg", "Jeremy seated for a studio interview", "In the studio"],
-            ["PXL_20250319_123231055.jpg", "Jeremy at the Neural Voice stand", "On the stand"],
+            ["studio-interview", "Jeremy seated for a studio interview", "In the studio"],
+            ["PXL_20250319_123231055", "Jeremy at the Neural Voice stand", "On the stand"],
             [
-              "PXL_20251013_202014559.NIGHT.jpg",
+              "PXL_20251013_202014559.NIGHT",
               "Jeremy outside the door of 10 Downing Street",
               "Downing Street",
             ],
           ].map(([file, alt, caption]) => (
             <figure key={file}>
               <div>
-                <Image
-                  src={`/images/gallery/${file}`}
+                <PhotoPreview
+                  path={`/broadcast/photos/${file}`}
                   alt={alt}
-                  fill
-                  sizes="(max-width: 600px) 92vw, 32vw"
+                  sizes={`(max-width: 600px) ${file === "studio-interview" ? "92vw" : "45vw"}, 32vw`}
                 />
               </div>
               <figcaption>{caption}</figcaption>

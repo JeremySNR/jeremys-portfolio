@@ -5,6 +5,7 @@
     "dev": "next dev",
     "export": "next export",
     "build": "next build",
+    "test": "playwright test",
     "test:homepage": "playwright test tests/homepage.spec.mjs",
     "sync:blog": "node scripts/sync-blog.mjs",
     "biome-write": "npx @biomejs/biome format --write .",
@@ -35,6 +36,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "eslint": "^9.25.0",
+    "eslint-config-next": "15.5.19",
     "typescript": "^5.8.3",
     "tzdata": "^1.0.44"
   }

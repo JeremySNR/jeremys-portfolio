@@ -1,3 +1,4 @@
+import { pageMetadata, PageSchema } from "@/utils/seo";
 import {
   Avatar,
   Button,
@@ -8,25 +9,15 @@ import {
   Media,
   Tag,
   Text,
-  Meta,
-  Schema,
   Row,
   SmartLink,
 } from "@once-ui-system/core";
-import { baseURL, about, person, social } from "@/resources";
+import { about, person, social } from "@/resources";
 import TableOfContents from "@/components/about/TableOfContents";
 import styles from "@/components/about/about.module.scss";
 import React from "react";
 
-export async function generateMetadata() {
-  return Meta.generate({
-    title: about.title,
-    description: about.description,
-    baseURL: baseURL,
-    image: `/api/og/generate?title=${encodeURIComponent(about.title)}`,
-    path: about.path,
-  });
-}
+export const metadata = pageMetadata(about);
 
 export default function About() {
   const structure = [
@@ -68,19 +59,7 @@ export default function About() {
   ];
   return (
     <Column maxWidth="m" className="about-page">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        title={about.title}
-        description={about.description}
-        path={about.path}
-        image={`/api/og/generate?title=${encodeURIComponent(about.title)}`}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
-      />
+      <PageSchema page={about} type="ProfilePage" />
       {about.tableOfContent.display && (
         <TableOfContents structure={structure} showSubItems={about.tableOfContent.subItems} />
       )}
@@ -238,7 +217,7 @@ export default function About() {
                             <Media
                               enlarge
                               radius="m"
-                              sizes={image.width.toString()}
+                              sizes="(max-width: 700px) 85vw, 460px"
                               alt={image.alt}
                               src={image.src}
                             />
@@ -440,7 +419,7 @@ export default function About() {
                             <Media
                               enlarge
                               radius="m"
-                              sizes={image.width.toString()}
+                              sizes="(max-width: 700px) 85vw, 460px"
                               alt={image.alt}
                               src={image.src}
                             />

@@ -1,15 +1,11 @@
-import { Column, Heading, Text } from "@once-ui-system/core";
+import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <Column as="section" fill center paddingBottom="160">
-      <Text marginBottom="s" variant="display-strong-xl">
-        404
-      </Text>
-      <Heading marginBottom="l" variant="display-default-xs">
-        Page Not Found
-      </Heading>
-      <Text onBackground="neutral-weak">The page you are looking for does not exist.</Text>
-    </Column>
+    <section className="missing-page">
+      <h1 className="broadcast-title">Page not found</h1>
+      <p>This address doesn’t match a page in the portfolio.</p>
+      <Link className="broadcast-button" href="/">Back to the homepage</Link>
+    </section>
   );
 }

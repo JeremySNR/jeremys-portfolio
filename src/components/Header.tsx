@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { routes, display, person } from "@/resources";
+import { routes, display } from "@/resources/once-ui.config";
+import { person } from "@/resources/person";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [

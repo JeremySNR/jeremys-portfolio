@@ -1,17 +1,14 @@
-import {
+import type {
   DataStyleConfig,
   DisplayConfig,
   EffectsConfig,
-  FontsConfig,
   MailchimpConfig,
   ProtectedRoutesConfig,
   RoutesConfig,
   SameAsConfig,
-  SchemaConfig,
   SocialSharingConfig,
   StyleConfig,
 } from "@/types";
-import { home } from "./index";
 
 // This is the public portfolio address used in share cards, feeds and the sitemap.
 const baseURL: string = "https://jeremys-portfolio-8ueo.vercel.app";
@@ -35,35 +32,6 @@ const display: DisplayConfig = {
 // Set password in the .env file, refer to .env.example
 const protectedRoutes: ProtectedRoutesConfig = {
   "/work/automate-design-handovers-with-a-figma-to-code-pipeline": true,
-};
-
-import localFont from "next/font/local";
-
-const heading = localFont({
-  src: "../../public/broadcast/fonts/barlow-poster.woff2",
-  variable: "--font-heading",
-  display: "swap",
-});
-const body = localFont({
-  src: [
-    { path: "../../public/broadcast/fonts/hanken-regular.woff2", weight: "400" },
-    { path: "../../public/broadcast/fonts/hanken-bold.woff2", weight: "700" },
-  ],
-  variable: "--font-body",
-  display: "swap",
-});
-const code = localFont({
-  src: "../../public/broadcast/fonts/jetbrains-mono.woff2",
-  variable: "--font-code",
-  display: "swap",
-});
-const label = code;
-
-const fonts: FontsConfig = {
-  heading: heading,
-  body: body,
-  label: label,
-  code: code,
 };
 
 // default customization applied to the HTML in the main layout.tsx
@@ -179,15 +147,6 @@ const mailchimp: MailchimpConfig = {
   },
 };
 
-// default schema data
-const schema: SchemaConfig = {
-  logo: "",
-  type: "Person",
-  name: "Jeremy Smith",
-  description: home.description,
-  email: "jezalexandersmith@gmail.com",
-};
-
 // social links
 const sameAs: SameAsConfig = {
   linkedin: "https://linkedin.com/in/jsmithsales",
@@ -217,9 +176,7 @@ export {
   routes,
   protectedRoutes,
   baseURL,
-  fonts,
   style,
-  schema,
   sameAs,
   socialSharing,
   effects,

@@ -312,6 +312,8 @@ export interface Gallery extends BasePageConfig {
   images: Array<{
     /** Image source path */
     src: string;
+    /** Base path for 480px and 960px WebP previews, when available. */
+    preview?: string;
     /** Image alt text */
     alt: string;
     /** Image orientation (horizontal/vertical) */
