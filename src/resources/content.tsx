@@ -36,10 +36,10 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  image: "/broadcast/jeremy-smith-share.jpg",
+  image: "/broadcast/jeremy-smith-share.jpg?v=studio",
   label: "Home",
-  title: `AI in travel for UK travel leaders and agents | ${person.name}`,
-  description: "Jeremy Smith leads AI at Travel Counsellors. Short videos and monthly articles on what AI means for UK travel businesses and travel agents.",
+  title: `${person.name} | The AI Travel Guy`,
+  description: "Jeremy Smith, The AI Travel Guy, leads AI at Travel Counsellors. Watch short videos and read practical articles for UK travel leaders and agents.",
   headline: (
     <>
       AI leadership that ships products, wins revenue, and{" "}

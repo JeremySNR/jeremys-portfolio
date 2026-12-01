@@ -45,12 +45,13 @@ for (const colorScheme of ["light", "dark"]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/");
       await expect(page.locator("html")).toHaveAttribute("data-theme", colorScheme);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Jeremy Smith, The AI Travel Guy");
       const portrait = page.locator(".hero-art img");
       await expect.poll(() => portrait.evaluate(image => image.currentSrc)).toContain(
         width < 700 ? "/broadcast/jeremy-smith-mobile." : "/broadcast/jeremy-smith-hero.",
       );
       await expect.poll(() => portrait.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
-      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/jeremy-smith-share\.jpg$/);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/jeremy-smith-share\.jpg\?v=studio$/);
       const series = page.getByRole("region", { name: "Watch & read." });
       await expect(series.getByText("Inside the work", { exact: true })).toBeVisible();
       await expect(series.getByText("This week’s news", { exact: true })).toBeVisible();
@@ -69,7 +70,7 @@ test("desktop opening waits for a delayed portrait and runs once", async ({ page
   await page.emulateMedia({ reducedMotion: "no-preference" });
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  await page.route(/\/broadcast\/jeremy-smith-hero(?:@2x)?\.(avif|webp)$/, async route => {
+  await page.route(/\/broadcast\/jeremy-smith-hero(?:@2x)?\.(avif|webp)(?:\?.*)?$/, async route => {
     await gate;
     await route.continue();
   });

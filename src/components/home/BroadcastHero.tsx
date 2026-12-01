@@ -56,29 +56,29 @@ export function BroadcastHero({ action }: { action: { href: string; label: strin
         <source
           media="(max-width: 700px)"
           type="image/avif"
-          srcSet="/broadcast/jeremy-smith-mobile.avif 780w, /broadcast/jeremy-smith-mobile@2x.avif 1560w"
+          srcSet="/broadcast/jeremy-smith-mobile.avif?v=studio 780w, /broadcast/jeremy-smith-mobile@2x.avif?v=studio 1560w"
           sizes="100vw"
           width={780}
           height={720}
         />
         <source
           media="(max-width: 700px)"
-          srcSet="/broadcast/jeremy-smith-mobile.webp 780w, /broadcast/jeremy-smith-mobile@2x.webp 1560w"
+          srcSet="/broadcast/jeremy-smith-mobile.webp?v=studio 780w, /broadcast/jeremy-smith-mobile@2x.webp?v=studio 1560w"
           sizes="100vw"
           width={780}
           height={720}
         />
         <source
           type="image/avif"
-          srcSet="/broadcast/jeremy-smith-hero.avif 1600w, /broadcast/jeremy-smith-hero@2x.avif 3200w"
+          srcSet="/broadcast/jeremy-smith-hero.avif?v=studio 1600w, /broadcast/jeremy-smith-hero@2x.avif?v=studio 3200w"
           sizes="100vw"
           width={1600}
           height={667}
         />
         <img
           ref={poster}
-          src="/broadcast/jeremy-smith-hero.webp"
-          srcSet="/broadcast/jeremy-smith-hero.webp 1600w, /broadcast/jeremy-smith-hero@2x.webp 3200w"
+          src="/broadcast/jeremy-smith-hero.webp?v=studio"
+          srcSet="/broadcast/jeremy-smith-hero.webp?v=studio 1600w, /broadcast/jeremy-smith-hero@2x.webp?v=studio 3200w"
           sizes="100vw"
           width="1600"
           height="667"
@@ -88,7 +88,7 @@ export function BroadcastHero({ action }: { action: { href: string; label: strin
       </picture>
       <div className="hero-intro">
         <h1 id="hero-name">
-          <span className="sr-only">Jeremy Smith on </span>AI in<br /> travel.
+          <span className="sr-only">Jeremy Smith, </span>The AI<br /> Travel Guy
         </h1>
         <a className="broadcast-button" href={action.href}>
           {action.label}
