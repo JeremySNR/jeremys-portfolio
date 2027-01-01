@@ -1,10 +1,14 @@
 import type { Person } from "@/types";
 
+export const jobTitle = "Head of AI Enablement";
+export const employer = "Travel Counsellors";
+export const projects = { name: "Jez Ships Stuff", url: "https://jezshipsstuff.xyz/" };
+
 export const person: Person = {
   firstName: "Jeremy",
   lastName: "Smith",
   name: `Jeremy Smith`,
-  role: "AI Innovation Partner at Travel Counsellors",
+  role: `${jobTitle} at ${employer}`,
   avatar: "/images/jeremy-smith-portrait.webp",
   email: "jezalexandersmith@gmail.com",
   location: "Europe/London", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'

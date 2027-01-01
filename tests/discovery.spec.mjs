@@ -84,3 +84,20 @@ test("the travel series leads to trade coverage and retains the writing archive"
   await page.getByText("Earlier coverage and recognition", { exact: true }).click();
   await expect(page.locator(".earlier-writing")).toContainText("AI Steve");
 });
+
+test("home and about connect Jeremy’s current role with his projects", async ({ page }) => {
+  for (const path of ["/", "/about"]) {
+    await page.goto(path);
+    const role = "Head of AI Enablement at Travel Counsellors";
+    await expect(page.locator("body")).toContainText(role);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", new RegExp(role));
+    const link = page.getByRole("link", { name: /Jez Ships Stuff/ });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "https://jezshipsstuff.xyz/");
+    const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+    const author = schema.mainEntity ?? schema.author;
+    expect(author.jobTitle).toBe("Head of AI Enablement");
+    expect(author.worksFor.name).toBe("Travel Counsellors");
+    expect(schema.mentions.creator["@id"]).toBe(author["@id"]);
+  }
+});
