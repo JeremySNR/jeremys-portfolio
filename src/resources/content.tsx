@@ -137,8 +137,10 @@ const about: About = {
           with OpenAI’s policy leadership.
         </p>
         <p>
-          I share the tools I build on <a href={projects.url}>{projects.name}</a>. Try Travel Bench
-          for AI travel writing, Metachlorian for video search and Cutawan for editing clips.
+          I built <Link href="/work/travelbench">Travelbench</Link> to test the travel advice AI
+          gives customers. I also make tools for <Link href="/work/metachlorian">finding footage</Link>
+          {" "}and <Link href="/work/clip-forge">cutting clips</Link>. You can try my apps and games
+          on <a href={projects.url}>{projects.name}</a>.
         </p>
         <p>
           My <Link href="/blog">AI in travel series</Link> is for travel leaders deciding where
@@ -453,9 +455,8 @@ const work: Work = {
   path: "/work",
   label: "Work",
   title: `AI projects and open-source software | ${person.name}`,
-  description: `Explore Jeremy Smith’s project archive, from Neural Voice and AI Steve to open-source video tools and Pluribus, his research on dissent among AI agents.`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
+  description: `Read Jeremy Smith’s case studies on testing AI travel advice with Travelbench, designing AI handovers, building Neural Voice and making open-source video tools.`,
+  // Add case studies in src/app/work/projects and pick homepage features in person.ts.
 };
 
 const gallery: Gallery = {

@@ -1,3 +1,4 @@
+import { FiArrowUpRight } from "react-icons/fi";
 import { pageMetadata, PageSchema } from "@/utils/seo";
 import { ArchivePhoto } from "@/components/ArchivePhoto";
 import { notFound } from "next/navigation";
@@ -101,7 +102,7 @@ export default async function Project(props: Props) {
         <CustomMDX source={post.content} />
         {post.metadata.link && (
           <a className="broadcast-button project-source" href={post.metadata.link}>
-            Visit project source ↗
+            {post.metadata.linkLabel || "Visit project source"} <FiArrowUpRight aria-hidden="true" style={{ verticalAlign: "middle" }} />
           </a>
         )}
         {post.metadata.images.length > 1 && (

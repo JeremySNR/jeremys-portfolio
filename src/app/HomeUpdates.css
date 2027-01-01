@@ -144,3 +144,36 @@
   .travel-pillars, .travel-reporting { grid-template-columns: 1fr; }
   .travel-pillars dd { max-width: none; }
 }
+
+.home-projects { border-top: 2px solid var(--ink); }
+.home-projects .project-entry { display: flex; flex-direction: column; align-items: flex-start; }
+.home-projects .project-link { flex: 1; width: 100%; padding-bottom: 8px; }
+.home-projects .project-action, .collection-link a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-weight: 700;
+  gap: .25em;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.home-projects .project-action {
+  font-size: 1.125rem;
+  text-decoration-thickness: 2px;
+}
+.collection-link {
+  border-top: 1px solid currentColor;
+  margin: clamp(20px, 3vw, 48px) 0 0;
+  padding-top: 1rem;
+  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
+}
+@media (min-width: 701px) and (max-width: 940px) {
+  .home-projects .project-meta { font-size: .8rem; }
+  .home-projects .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .home-projects .index-heading { flex-wrap: wrap; gap: 0 14px; margin-bottom: 12px; }
+}
+@media (max-width: 700px) {
+  .home-projects .project-grid { grid-template-columns: 1fr; }
+}

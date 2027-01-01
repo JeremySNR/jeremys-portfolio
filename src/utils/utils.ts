@@ -21,6 +21,7 @@ type Metadata = {
   tag?: string;
   team: Team[];
   link?: string;
+  linkLabel?: string;
   /** Where the post was synced from, e.g. "github-blog" */
   source?: string;
   /** Original URL when the post was first published elsewhere */
@@ -61,6 +62,7 @@ function readMDXFile(filePath: string) {
     tag: data.tag,
     team: data.team || [],
     link: data.link || "",
+    linkLabel: data.linkLabel,
     source: data.source || "",
     canonical: data.canonical || "",
     approved: data.approved === true,

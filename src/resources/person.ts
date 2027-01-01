@@ -2,6 +2,7 @@ import type { Person } from "@/types";
 
 export const jobTitle = "Head of AI Enablement";
 export const employer = "Travel Counsellors";
+export const featuredProjects = ["travelbench", "rehearsal", "miles-away"];
 export const projects = { name: "Jez Ships Stuff", url: "https://jezshipsstuff.xyz/" };
 
 export const person: Person = {

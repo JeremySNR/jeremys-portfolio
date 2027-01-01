@@ -1,4 +1,6 @@
-import { projects } from "@/resources/person";
+import { FiArrowUpRight } from "react-icons/fi";
+import { Projects } from "@/components/work/Projects";
+import { featuredProjects, projects } from "@/resources/person";
 import Link from "next/link";
 import { JeremyBio } from "@/components/JeremyBio";
 import { BroadcastHero } from "@/components/home/BroadcastHero";
@@ -34,13 +36,15 @@ export default function Home() {
           ))}
         </dl>
       </section>
-      <section className="home-section" aria-labelledby="projects-title">
-        <h2 id="projects-title">Try the tools.</h2>
-        <p className="series-intro">
-          Two AI models, one travel brief. Which post would you publish?
-          Travel Bench lets you pick before you see which model wrote each one.
+      <section id="projects" className="home-section home-projects" aria-labelledby="projects-title">
+        <div className="index-heading">
+          <h2 id="projects-title">Things I’ve built.</h2>
+          <Link href="/work">All case studies</Link>
+        </div>
+        <Projects selected={featuredProjects} showActions />
+        <p className="collection-link">
+          More tools, experiments and games on <a href={projects.url}>{projects.name} <FiArrowUpRight aria-hidden="true" style={{ verticalAlign: "middle" }} /></a>
         </p>
-        <a className="broadcast-button" href={projects.url}>Explore {projects.name}</a>
       </section>
       <section className="home-section travel-reporting" aria-labelledby="trade-title">
         <figure>

@@ -1,3 +1,8 @@
+.work-index .projects-collection {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  white-space: nowrap;
+}
 .repo-directory {
   margin-top: clamp(32px, 5vw, 80px);
   border-top: 3px double currentColor;
@@ -38,6 +43,7 @@
 }
 .repo-directory li a {
   display: inline-flex;
+  gap: .25em;
   align-items: center;
   min-height: 44px;
   font-weight: 700;
