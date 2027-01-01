@@ -1,3 +1,4 @@
+import { employer, jobTitle, projects } from "@/resources/person";
 import type { Metadata } from "next";
 import { baseURL, person, social } from "@/resources";
 
@@ -51,7 +52,9 @@ export function PageSchema({ page, type = "WebPage" }: { page: Page; type?: Page
     "@type": "Person",
     "@id": absolute("/about#jeremy-smith"),
     name: person.name,
-    jobTitle: person.role,
+    alternateName: "The AI Travel Guy",
+    jobTitle,
+    worksFor: { "@type": "Organization", name: employer },
     url: absolute("/about"),
     image: absolute(person.avatar),
     sameAs: [
@@ -68,6 +71,9 @@ export function PageSchema({ page, type = "WebPage" }: { page: Page; type?: Page
     description: page.description,
     image: shareImage(page),
     inLanguage: "en-GB",
+    ...((type === "ProfilePage" || page.path === "/") && {
+      mentions: { "@type": "WebSite", "@id": `${projects.url}#site`, ...projects, creator: { "@id": profile["@id"] } },
+    }),
     ...(page.publishedAt && { headline: page.title, datePublished: page.publishedAt, mainEntityOfPage: url }),
     ...(type === "ProfilePage" ? { mainEntity: profile } : { author: profile }),
   };

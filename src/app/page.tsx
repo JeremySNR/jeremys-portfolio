@@ -1,3 +1,4 @@
+import { projects } from "@/resources/person";
 import Link from "next/link";
 import { JeremyBio } from "@/components/JeremyBio";
 import { BroadcastHero } from "@/components/home/BroadcastHero";
@@ -32,6 +33,14 @@ export default function Home() {
             <div key={pillar.title}><dt>{pillar.title}</dt><dd>{pillar.description}</dd></div>
           ))}
         </dl>
+      </section>
+      <section className="home-section" aria-labelledby="projects-title">
+        <h2 id="projects-title">Try the tools.</h2>
+        <p className="series-intro">
+          Two AI models, one travel brief. Which post would you publish?
+          Travel Bench lets you pick before you see which model wrote each one.
+        </p>
+        <a className="broadcast-button" href={projects.url}>Explore {projects.name}</a>
       </section>
       <section className="home-section travel-reporting" aria-labelledby="trade-title">
         <figure>

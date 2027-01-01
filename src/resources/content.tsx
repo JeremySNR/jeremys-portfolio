@@ -1,6 +1,6 @@
 import type { About, Blog, Gallery, Home, News, Newsletter, Social, Work } from "@/types";
 import Link from "next/link";
-import { person } from "./person";
+import { jobTitle, person, projects } from "./person";
 import { channels } from "./travel";
 
 const newsletter: Newsletter = {
@@ -25,7 +25,7 @@ const social: Social = [
   {
     name: "Website",
     icon: "globe",
-    link: "https://neural-voice.ai",
+    link: projects.url,
   },
   {
     name: "Email",
@@ -39,7 +39,7 @@ const home: Home = {
   image: "/broadcast/jeremy-smith-share.jpg?v=studio",
   label: "Home",
   title: `${person.name} | The AI Travel Guy`,
-  description: "Jeremy Smith, The AI Travel Guy, leads AI at Travel Counsellors. Watch short videos and read practical articles for UK travel leaders and agents.",
+  description: `${person.name}, The AI Travel Guy, is ${person.role}. Explore his AI projects, videos and writing on the travel industry.`,
   headline: (
     <>
       AI leadership that ships products, wins revenue, and{" "}
@@ -50,14 +50,14 @@ const home: Home = {
     display: true,
     title: (
       <>
-        <strong>Now</strong> · AI Innovation Partner, Travel Counsellors
+        <strong>Now</strong> · {person.role}
       </>
     ),
     href: "/about",
   },
   subline: (
     <>
-      I’m Jeremy. I lead AI transformation and strategy across Travel Counsellors, a £1.5bn
+      I’m Jeremy, {person.role}, a £1.5bn
       PE-backed travel group, after founding Neural Voice and raising £1m as a first-time CEO.
       <br /> I’ve built sales teams from scratch, I work with Westminster on UK AI sovereignty, and
       I’m still technical enough to build the product myself.
@@ -94,7 +94,7 @@ const home: Home = {
   highlights: {
     display: true,
     items: [
-      { value: "£1.5bn", label: "travel group where I lead AI" },
+      { value: "£1.5bn", label: "travel group where I lead AI enablement" },
       { value: "£1m+", label: "raised as a first-time founder" },
       { value: "87%", label: "cost saving delivered for clients" },
       { value: "2", label: "world-first AI political avatars" },
@@ -105,8 +105,8 @@ const home: Home = {
 const about: About = {
   path: "/about",
   label: "About",
-  title: `${person.name} | AI Innovation Partner and Neural Voice founder`,
-  description: `Jeremy Smith leads AI strategy at Travel Counsellors. Read about his work founding Neural Voice, his published research and his talks on AI in travel.`,
+  title: `${person.name} | ${person.role}`,
+  description: `Meet ${person.name}, The AI Travel Guy and ${person.role}. Explore his projects, research and talks on AI in travel.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -124,7 +124,7 @@ const about: About = {
     description: (
       <>
         <p>
-          I lead AI strategy and product at Travel Counsellors, a £1.5bn travel group.
+          I’m {person.role}.
           Before that I co-founded <Link href="/work/neural-voice">Neural Voice</Link>.
           As a first-time CEO I raised nearly £1m, won an Innovate UK grant and built a
           voice platform used by some of the UK’s largest travel companies.
@@ -135,6 +135,10 @@ const about: About = {
           <Link href="/blog/ai-funding-desert-yorkshire"> AI funding outside London</Link>.
           Building <Link href="/work/ai-mark">AI Mark</Link> brought me into conversation
           with OpenAI’s policy leadership.
+        </p>
+        <p>
+          I share the tools I build on <a href={projects.url}>{projects.name}</a>. Try Travel Bench
+          for AI travel writing, Metachlorian for video search and Cutawan for editing clips.
         </p>
         <p>
           My <Link href="/blog">AI in travel series</Link> is for travel leaders deciding where
@@ -149,9 +153,10 @@ const about: About = {
     experiences: [
       {
         company: "Travel Counsellors",
-        timeframe: "2025 - Present",
-        role: "AI Innovation Partner",
+        timeframe: "Jan 2026 - Present",
+        role: jobTitle,
         achievements: [
+          <>Joined as AI Innovation Partner in January 2026 and became {jobTitle} in December 2026</>,
           <>
             Leading AI transformation and strategy across a £1.5bn travel group, finding the use
             cases that actually matter and taking them from prototype to production

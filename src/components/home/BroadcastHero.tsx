@@ -1,5 +1,6 @@
 "use client";
 
+import { person } from "@/resources/person";
 import { useEffect, useRef } from "react";
 
 export function BroadcastHero({ action }: { action: { href: string; label: string } }) {
@@ -95,8 +96,7 @@ export function BroadcastHero({ action }: { action: { href: string; label: strin
         </a>
       </div>
       <p className="hero-bio">
-        Jeremy Smith leads AI at Travel Counsellors. What does AI actually change for the people
-        running travel businesses and the agents selling holidays?
+        Jeremy Smith is {person.role}. What does AI actually change for the people selling holidays?
       </p>
     </section>
   );
